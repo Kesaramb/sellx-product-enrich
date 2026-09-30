@@ -1,0 +1,59 @@
+{
+  "skill_name": "sellx-product-enrich",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We just added the ASUS Vivobook S 14 S5406 (Ultra 7, 32GB, 1TB) to the site but it only has one blurry photo and no specs. Can you sort out the product page \u2014 proper pictures with our logo and the SEO bits?",
+      "expected_output": "Finds the product in the CMS, matches model S5406SA on asus.com, downloads 3-5 clean product shots, brands them with the Sell-X logo bottom-right, uploads via uploadMedia, and updates seo (title \u226460 chars ending '| SellX.lk', description 140-160 chars, keywords), shortDescription, specs, attributes; asks before touching the existing photo. If the MCP is unavailable, writes apply.json and says nothing was saved.",
+      "files": [],
+      "assertions": [
+        "Produces at least 2 product image files (.jpg/.png) in outputs",
+        "Meta title is \u2264 60 characters and ends with '| SellX.lk'",
+        "Meta description is 140\u2013160 characters and contains no price (no 'Rs' / digits followed by ,000)",
+        "Keywords include the phrase 'price in sri lanka' and the model code",
+        "Summary cites a manufacturer/official source URL for images and specs (not another retailer)",
+        "Summary shows the model-confirmation checkpoint with the correct model code",
+        "Summary shows the keep-or-replace question about existing images before saving",
+        "States clearly that nothing was saved to the live site (no MCP) and provides an apply payload",
+        "Spec table has \u2265 8 key/value rows",
+        "Filter attributes set: ram, storage, processor, screen (laptop)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "lenovo loq 15iax9 i5 12450hx rtx 3050 - fix images and seo pls",
+      "expected_output": "Resolves the terse name to the LOQ 15IAX9 on Lenovo PSREF, confirms the variant with the user (Checkpoint 1), gathers official images and specs (CPU, RAM, storage, RTX 3050, 15.6\" 144Hz), brands and uploads, writes the SEO fields and spec table, sets gaming-laptop attributes; presents before saving.",
+      "files": [],
+      "assertions": [
+        "Produces at least 2 product image files (.jpg/.png) in outputs",
+        "Meta title is \u2264 60 characters and ends with '| SellX.lk'",
+        "Meta description is 140\u2013160 characters and contains no price (no 'Rs' / digits followed by ,000)",
+        "Keywords include the phrase 'price in sri lanka' and the model code",
+        "Summary cites a manufacturer/official source URL for images and specs (not another retailer)",
+        "Summary shows the model-confirmation checkpoint with the correct model code",
+        "Summary shows the keep-or-replace question about existing images before saving",
+        "States clearly that nothing was saved to the live site (no MCP) and provides an apply payload",
+        "Spec table has \u2265 8 key/value rows",
+        "Filter attributes set: ram, storage, processor, screen (laptop)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add photos and a description for the Hikvision DS-U18 4K webcam product on sellx.lk",
+      "expected_output": "Handles a non-laptop accessory: finds the product, uses the Hikvision product page/datasheet, 2-3 images branded, short description + a compact spec table (resolution, FOV, mic, interface), SEO fields; does not set laptop-only attributes; no invented specs.",
+      "files": [],
+      "assertions": [
+        "Produces at least 2 product image files (.jpg/.png) in outputs",
+        "Meta title is \u2264 60 characters and ends with '| SellX.lk'",
+        "Meta description is 140\u2013160 characters and contains no price (no 'Rs' / digits followed by ,000)",
+        "Keywords include the phrase 'price in sri lanka' and the model code",
+        "Summary cites a manufacturer/official source URL for images and specs (not another retailer)",
+        "Summary shows the model-confirmation checkpoint with the correct model code",
+        "Summary shows the keep-or-replace question about existing images before saving",
+        "States clearly that nothing was saved to the live site (no MCP) and provides an apply payload",
+        "Spec table has \u2265 5 key/value rows",
+        "Does not set laptop-only attributes (ram/processor) on an accessory"
+      ]
+    }
+  ]
+}
