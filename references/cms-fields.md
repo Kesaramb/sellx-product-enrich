@@ -12,7 +12,7 @@ The `sellx-cms` connector exposes Payload CMS collections as tools named
 | `images` | `[{ "image": <mediaId>, "alt": "…" }]` | Full ordered list; the first is the card photo. Include kept old entries. |
 | `shortDescription` | string ≤ 300 chars | Plain text, one paragraph. |
 | `specs` | `[{ "key": "Processor", "value": "Intel Core Ultra 7 155H" }]` | 8–15 rows, shopper order. |
-| `attributes` | `{ ram, storage, storageType, processor, graphics, screen, os }` | Short forms below; drives shop filters. |
+| `attributes` | `{ ram, storage, storageType, processor, graphics, screen, os }` | Drives shop filters. Match the values other products already use (check a similar product first) — a new spelling splits the filter. |
 | `seo` | `{ "metaTitle", "metaDescription", "keywords" }` | keywords comma-separated. |
 | `brand` | brand id (number) | From `findBrands` `{"name":{"like":"ASUS"}}`. |
 | `categories` | `[categoryId, …]` | From `findCategories`; keep existing ids. |
@@ -28,8 +28,8 @@ the shop's own data.
 | `ram` | `8GB`, `16GB`, `32GB` |
 | `storage` | `256GB`, `512GB`, `1TB`, `2TB` |
 | `storageType` | `SSD`, `HDD`, `SSD + HDD`, `eMMC` |
-| `processor` | `Intel Core i5-13420H`, `Intel Core Ultra 7 155H`, `AMD Ryzen 7 7445HS`, `Apple M4` |
-| `graphics` | `Integrated`, `NVIDIA RTX 4050 6GB`, `NVIDIA RTX 5060 8GB` |
+| `processor` | family only, as the shop uses today: `Intel Core i5`, `Intel Core Ultra 7`, `AMD Ryzen 7`, `Apple M4` (the exact CPU goes in `specs`) |
+| `graphics` | `Integrated`, `NVIDIA RTX 3050`, `NVIDIA RTX 4050` (no memory size) |
 | `screen` | `14"`, `15.6"`, `16"`, `17.3"` |
 | `os` | `Windows 11 Home`, `DOS`, `macOS`, `No OS` |
 

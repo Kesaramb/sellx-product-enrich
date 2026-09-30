@@ -74,6 +74,19 @@ refused automated downloads), so it doesn't read as the skill giving up.
 
 ## 4. Stamp the Sell-X logo and prepare for upload
 
+**Two routes — pick by environment:**
+
+- **claude.ai / no local Python (or images already at a public URL):** skip the
+  script. Pass each manufacturer image URL straight to `uploadMedia` with `url`;
+  the server fits it to 1600px on white and stamps the Sell-X logo itself. You
+  can't eyeball the result before upload in this route, so view the uploaded
+  file (the returned URL) before attaching it to the product.
+- **Claude Code with local files** (a team member's folder, PDFs, anything not
+  at a public URL): brand locally with the script below and upload the `.b64`
+  sidecar with `base64` — base64 uploads are stored exactly as sent.
+
+Local route:
+
 ```bash
 python3 scripts/brand_images.py <workdir>/raw <workdir>/branded --slug <product-slug>
 ```
@@ -88,7 +101,8 @@ a listing.
 
 ## 5. Upload through the MCP
 
-For each branded image call `uploadMedia` with `base64` from the sidecar,
+For URL images call `uploadMedia` with `url`. For locally branded images call it
+with `base64` from the sidecar,
 `filename` `<slug>-<n>.jpg`, and a specific `alt` ("ASUS Vivobook S 14 S5406 front
 view, silver"). Alt text is read by screen readers and by Google Images, so describe
 the view, not just the product name. Collect the returned media ids in order.
